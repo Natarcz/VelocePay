@@ -1,0 +1,63 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: velocepay_postgres
+    restart: always
+    environment:
+      POSTGRES_USER: ${POSTGRES__USER}
+      POSTGRES_PASSWORD: ${POSTGRES__PASSWORD}
+      POSTGRES_DB: ${POSTGRES__DB}
+    ports:
+      - "${POSTGRES__PORT}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - velocepay_network
+
+  redis:
+    image: redis:7-alpine
+    container_name: velocepay_redis
+    restart: always
+    ports:
+      - "${REDIS__PORT}:6379"
+    networks:
+      - velocepay_network
+
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: velocepay_backend
+    restart: always
+    ports:
+      - "8010:8000"
+    env_file:
+      - .env
+    environment:
+      - POSTGRES__HOST=postgres  # Внутри сети Docker имя контейнера является его хостом
+      - REDIS__HOST=redis
+    depends_on:
+      - postgres
+      - redis
+    networks:
+      - velocepay_network
+
+#  frontend:
+#    build:
+#      context: ./frontend  # Папка с будущим фронтендом
+#    container_name: velocepay_frontend
+#    ports:
+#      - "3000:3000"  # Фронтенд будет работать, например, на порту 3000
+#    depends_on:
+#      - backend      # Фронтенд не запустится, пока не поднимется бэкенд
+#    networks:
+#      - velocepay_network
+
+volumes:
+  postgres_data:
+
+networks:
+  velocepay_network:
+    driver: bridge
