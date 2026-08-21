@@ -11,7 +11,7 @@ class TransactionEntity:
     id: uuid.UUID
     wallet_id: uuid.UUID
     amount: Decimal
-    type: TransactionType| None = None
+    type: TransactionType| None
     invoice_id:uuid.UUID
     created_at:datetime=field(default_factory=lambda: datetime.now(timezone.utc))
 

@@ -4,6 +4,9 @@ from abc import ABC,abstractmethod
 from decimal import Decimal
 from typing import Optional, Tuple, List
 
+from src.domain.entities import TransactionEntity
+from src.domain.enum.transaction_type import TransactionType
+
 
 class TransactionRepositoryInterface(ABC):
 
