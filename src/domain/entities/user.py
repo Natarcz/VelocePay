@@ -23,3 +23,13 @@ class UserEntity:
     def activate(self):
         self.is_active = True
         self.updated_at = datetime.now(timezone.utc)
+
+    @classmethod
+    def create(cls,email:str,hashed_password:str,role:UserRole)->"UserEntity":
+        return cls(
+            id=uuid.uuid4(),
+            email=email,
+            hashed_password=hashed_password,
+            role=role,
+            created_at=datetime.now(timezone.utc),
+        )

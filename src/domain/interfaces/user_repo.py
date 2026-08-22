@@ -2,6 +2,8 @@ import uuid
 from abc import ABC,abstractmethod
 from typing import Optional
 
+from src.domain.entities import UserEntity
+
 
 class UserRepositoryInterface(ABC):
 
